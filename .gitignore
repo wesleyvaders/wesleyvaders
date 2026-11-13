@@ -7,3 +7,7 @@ dist/
 
 # losse controle-uitsnede van scripts/kenteken.py --kijk
 kenteken-controle.png
+
+# contrast.py importeert citaatplaatje.py als module om bij de
+# instellingen te komen, en dan legt Python hier zijn cache neer.
+__pycache__/

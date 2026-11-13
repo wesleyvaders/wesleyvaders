@@ -276,7 +276,7 @@ def maak(naam):
 # er gaat hier dus geen tweede grade overheen.
 # ---------------------------------------------------------------
 SJABLOON = "licht"   # "donker" of "licht"; zie SJABLONEN bovenin
-FOTO   = str(WORTEL / "public" / "fotos" / "finca-door-de-dennen.webp")
+FOTO   = str(WORTEL / "public" / "fotos" / "twee-stoeltjes-berg.webp")
 LABEL  = "13 NOVEMBER 2026"
 TITEL  = ["Trato hecho"]
 URL    = "WESLEYVADERS.NL"
