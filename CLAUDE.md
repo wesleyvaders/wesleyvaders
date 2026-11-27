@@ -485,6 +485,49 @@ Twee dingen die dat op 13 november 2026 hebben bepaald, bij
   vergroot las je er `1052` in, en het bestand staat rechtstreeks op
   `/fotos/<naam>.webp`. Dus overschrijven.
 
+**Een gezicht gaat anders dicht dan een nummer, en die twee zijn niet
+uitwisselbaar.**
+
+Cijfers en documenten, dus een kenteken, de NIE-brief, een serienummer,
+een QR-code of een streepjescode, gaan dicht met een effen vlak. Niet
+verkleinen en nooit blurren. Bijsnijden mag, maar alleen als het hele
+object eraf kan. De reden: zo'n veld heeft een klein alfabet en een vast
+formaat, dus uit een restje vorm valt de rest te raden.
+
+Een gezicht gaat dicht met een mozaïek dat daarna pas verzacht wordt:
+
+1. het vak met `Image.BOX` terugbrengen tot ongeveer negen blokken over
+   de breedte van het vak, zodat elk blok het echte gemiddelde van zijn
+   gebied is;
+2. met `NEAREST` terug naar het oorspronkelijke formaat;
+3. pas dan een gaussiaanse verzachting met straal ongeveer de halve
+   blokbreedte, dus vakbreedte / 9 / 2, alleen om de blokranden weg te
+   halen.
+
+**Stap 1 gooit de informatie weg. Een gaussiaanse blur alleen smeert hem
+uit en laat hem er dus in zitten.** Dat is de zwakke variant, en het is
+dezelfde reden waarom hierboven bij het kenteken "geen blur" staat.
+
+Verder bij een gezicht:
+
+- **Door een ovaal masker over het hele hoofd, niet door een rechthoek.**
+  Een vierkant blok ziet eruit als een storing, een ovaal als een keuze.
+- **Met een zachte rand op dat masker.** Die rand loopt over haar en
+  achtergrond, nooit over trekken.
+- **Controleren met eigen ogen**, op ware grootte en op de kleinste
+  variant die wordt uitgeleverd. Een meting zegt hier niets, kijken wel.
+- **Het onbewerkte bestand komt de repo niet in**, ook niet onder een
+  andere naam.
+
+Waarom dat verschil: bij een gezicht kost een effen vlak de hele foto, en
+uit een gemiddelde valt niets te raden. Bij een nummer kost een effen
+vlak niets, en valt er wel wat te raden.
+
+**Schrijf die getallen niet over als vaste waarden voor elke foto.**
+Negen blokken en straal 11,4 golden voor een vak van 206 px breed, op de
+omslag van hoofdstuk 11. Bij een ander formaat volgen ze uit de formule
+hierboven.
+
 Dat die breedte nu op 1300 en 1600 ligt is een ontwerpkeuze, geen slot:
 het bestand in `public/fotos/` staat rechtstreeks op `/fotos/<naam>.webp`
 en is te downloaden, niet alleen te bekijken. Wil je weten wat er echt

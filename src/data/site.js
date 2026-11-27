@@ -123,15 +123,15 @@ export const cijfers = [];
 // De datumregel en de logboekregel NU worden uit dat verhaal afgeleid,
 // uit `datum` en `locatie`. Die typ je hier dus niet.
 export const nu = {
-  bij: '2026-11-13-trato-hecho',
-  kop: 'Ik heb een huis gekocht.',
+  bij: '2026-11-27-ya-es-mio',
+  kop: 'Getekend. Het huis is van mij.',
   tekst:
-    'Weken bezichtigen, een paar keer een interne nee en één keer net te laat. En toen op 11 november om 11:11 uur in Orxeta de hand geschud met de verkoper. Een rood huisje op bijna 10.000 m² middenin de natuur, met een ruïne, een drooggelegd zwembad en 4 ezels die nog moeten verhuizen.',
+    'Zestien dagen na de handdruk lag de akte er al. Op 27 november bij de notaris de handtekening eronder en de sleutels in mijn hand. De 4 ezels van de vorige eigenaar blijven tot half december gewoon op het terrein staan. Eerst internet en stroom, daarna het dak, de muren, de elektra en het water.',
   logboek: [
     ['Sinds', '21 september hier'],
-    ['Gekocht', 'Een finca in Orxeta, op 11 november om 11:11 uur'],
-    ['Grond', 'Bijna 10.000 m², middenin de natuur'],
-    ['Erbij', 'Een ruïne, een drooggelegd zwembad en 4 ezels die nog verhuizen'],
+    ['Getekend', '27 november, bij de notaris'],
+    ['Van mij', 'Bijna 10.000 m² in Orxeta, met een rood huisje en een ruïne'],
+    ['Eerst', 'Starlink en een nieuwe accubank'],
     ['Daarna', 'Voor de kerst wil ik er wonen']
   ]
 };
@@ -144,7 +144,7 @@ export const route = [
   { wanneer: 'Hoeven', titel: 'Tussenstop', tekst: 'Huis overgedragen, bus vol. Hier wachtte ik zondag af.', status: 'gehad' },
   { wanneer: '20 september', titel: 'Prio 1', tekst: 'In één rechte lijn naar Spanje, over de snelweg. De mooie route is er niet van gekomen.', status: 'gehad' },
   { wanneer: '21 september', titel: 'Alfaz del Pi', tekst: 'Aangekomen bij Pat en Sori. Tijdelijk onderdak, en van hieruit zoeken.', status: 'nu' },
-  { wanneer: '11 november', titel: 'De finca', tekst: 'Gekocht in Orxeta. Bijna 10.000 m², een rood huisje, een ruïne en 4 ezels die nog verhuizen.', status: 'komt' }
+  { wanneer: '27 november', titel: 'De finca', tekst: 'Akte getekend. Bijna 10.000 m² in Orxeta, een rood huisje en een ruïne. Voor de kerst wil ik er wonen.', status: 'komt' }
 ];
 
 // De drie stappen. Het gouden puntje hangt aan nu: true, dus die vlag
