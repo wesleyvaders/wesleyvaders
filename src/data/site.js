@@ -124,15 +124,14 @@ export const cijfers = [];
 // uit `datum` en `locatie`. Die typ je hier dus niet.
 export const nu = {
   bij: '2026-11-27-ya-es-mio',
-  kop: 'Getekend. Het huis is van mij.',
+  kop: 'Ik ben aan het verhuizen.',
   tekst:
-    'Zestien dagen na de handdruk lag de akte er al. Op 27 november bij de notaris de handtekening eronder en de sleutels in mijn hand. De 4 ezels van de vorige eigenaar blijven tot half december gewoon op het terrein staan. Eerst internet en stroom, daarna het dak, de muren, de elektra en het water.',
+    'Het huis in Orxeta is sinds 27 november van mij. Nu rijd ik heen en weer met spullen. Eerst internet en stroom, want zonder die twee kan ik er niet werken en niet slapen.',
   logboek: [
-    ['Sinds', '21 september hier'],
-    ['Getekend', '27 november, bij de notaris'],
-    ['Van mij', 'Bijna 10.000 m² in Orxeta, met een rood huisje en een ruïne'],
-    ['Eerst', 'Starlink en een nieuwe accubank'],
-    ['Daarna', 'Voor de kerst wil ik er wonen']
+    ['Sinds', '21 september in Spanje'],
+    ['Van mij', 'Bijna 10.000 m² in Orxeta, sinds 27 november'],
+    ['Bezig', 'Spullen overbrengen, Starlink en een nieuwe accubank'],
+    ['Daarna', 'Begin december slaap ik er voor het eerst']
   ]
 };
 
@@ -148,10 +147,11 @@ export const route = [
 ];
 
 // De drie stappen. Het gouden puntje hangt aan nu: true, dus die vlag
-// schuift mee. Vertrekken is gehad sinds 20 september 2026.
+// schuift mee. Vertrekken is gehad sinds 20 september 2026, zoeken sinds
+// 27 november 2026, de dag dat de akte van de finca getekend werd.
 export const stappen = [
   { n: '01 / Gehad', titel: 'Vertrekken', tekst: 'Het huis uit, de bus vol, en in twee dagen naar het zuiden.', gehad: true },
-  { n: '02 / Nu', titel: 'Zoeken', tekst: 'De juiste streek, de juiste plek, en uiteindelijk een finca.', nu: true },
-  { n: '03', titel: 'Bouwen', tekst: 'Van een Spaans huis iets maken wat echt van mij is.' }
+  { n: '02 / Gehad', titel: 'Zoeken', tekst: 'De juiste streek, de juiste plek, en uiteindelijk een finca.', gehad: true },
+  { n: '03 / Nu', titel: 'Bouwen', tekst: 'Van een Spaans huis iets maken wat echt van mij is.', nu: true }
 ];
 
