@@ -142,8 +142,12 @@ export const route = [
   { wanneer: 'Monster', titel: 'Inpakken', tekst: 'Kasten gesloopt, drie ritten naar de stort, de rest weggegeven.', status: 'gehad' },
   { wanneer: 'Hoeven', titel: 'Tussenstop', tekst: 'Huis overgedragen, bus vol. Hier wachtte ik zondag af.', status: 'gehad' },
   { wanneer: '20 september', titel: 'Prio 1', tekst: 'In één rechte lijn naar Spanje, over de snelweg. De mooie route is er niet van gekomen.', status: 'gehad' },
-  { wanneer: '21 september', titel: 'Alfaz del Pi', tekst: 'Aangekomen bij Pat en Sori. Tijdelijk onderdak, en van hieruit zoeken.', status: 'nu' },
-  { wanneer: '27 november', titel: 'De finca', tekst: 'Akte getekend. Bijna 10.000 m² in Orxeta, een rood huisje en een ruïne. Voor de kerst wil ik er wonen.', status: 'komt' }
+  { wanneer: '21 september', titel: 'Alfaz del Pi', tekst: 'Aangekomen bij Pat en Sori. Tijdelijk onderdak, en van hieruit gezocht.', status: 'nu' },
+  // Geen datum in deze regel. Wanneer iets gebeurt staat in het NU-blok,
+  // het enige blok dat ontworpen is om te verlopen. De tijdlijn zegt wat
+  // er gaat gebeuren, niet precies wanneer. Deze zin is al twee keer
+  // achtergelopen (eerst 'voor de kerst'); zet er dus geen nieuwe datum in.
+  { wanneer: '27 november', titel: 'De finca', tekst: 'Akte getekend. Bijna 10.000 m² in Orxeta, een rood huisje en een ruïne. De volgende stap is er gaan wonen.', status: 'komt' }
 ];
 
 // De drie stappen. Het gouden puntje hangt aan nu: true, dus die vlag
