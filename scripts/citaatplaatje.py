@@ -276,14 +276,16 @@ def maak(naam):
 # er gaat hier dus geen tweede grade overheen.
 # ---------------------------------------------------------------
 SJABLOON = "licht"   # "donker" of "licht"; zie SJABLONEN bovenin
-FOTO   = str(WORTEL / "public" / "fotos" / "terrein-van-boven.webp")
-LABEL  = "27 NOVEMBER 2026"
-TITEL  = ["Ya es mío"]
+FOTO   = str(WORTEL / "public" / "fotos" / "berg-in-de-ochtendzon.webp")
+LABEL  = "8 DECEMBER 2026"
+TITEL  = ["Poco a poco"]
 URL    = "WESLEYVADERS.NL"
-NAAM   = "ya-es-mio-instagram.jpg"
+NAAM   = "poco-a-poco-instagram.jpg"
 # Leeg = de map van dit verhaal, afgeleid uit LABEL; zie uitmap() bovenin.
 # Vul hem met de hand als de map anders heet dan verhaal-<dag>-<maand>.
-MAP    = ""
+# uitmap() maakt van LABEL "verhaal-8-december"; de map van Wesley heet
+# verhaal-8-dec. Daarom hier met de hand.
+MAP    = str(Path.home() / "Downloads" / "verhaal-8-dec")
 
 # De aftelling wordt niet ingetypt maar berekend, net als op de site.
 WOORD = ["nul", "één", "twee", "drie", "vier", "vijf", "zes", "zeven",
@@ -303,7 +305,7 @@ def aftelzin(dagen):
 # Meestal de berekende aftelling, aftelzin(DAGEN). Staat hier een vaste
 # zin, dan is dat omdat het plaatje iets anders wil zeggen dan waar hij
 # staat in de tijd; het label zegt dat hier al.
-ONDER = "Bijna 10.000 vierkante meter. Vandaag getekend."
+ONDER = "Dag zes in Orxeta. Geen water, geen stroom, wel uitzicht."
 
 # Waar de tekst begint en eindigt, als deel van de hoogte. Instagram
 # toont in het grid een vierkante uitsnede; hierbinnen valt niets weg.

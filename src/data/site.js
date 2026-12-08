@@ -95,7 +95,7 @@ export const aankomst = '2026-09-21';
 export const afstand = {
   gereden: 1950,
   totaal: 1950,
-  waar: 'Alfaz del Pi'   // het punt van nu, als label onder de lijn
+  waar: 'Orxeta'   // het punt van nu, als label onder de lijn
 };
 
 // De cijferstrook op de homepage. Het eerste cijfer (dagen tot
@@ -123,15 +123,15 @@ export const cijfers = [];
 // De datumregel en de logboekregel NU worden uit dat verhaal afgeleid,
 // uit `datum` en `locatie`. Die typ je hier dus niet.
 export const nu = {
-  bij: '2026-11-27-ya-es-mio',
-  kop: 'Ik ben aan het verhuizen.',
+  bij: '2026-12-08-poco-a-poco',
+  kop: 'Ik woon op de finca.',
   tekst:
-    'Het huis in Orxeta is sinds 27 november van mij. Nu rijd ik heen en weer met spullen. Eerst internet en stroom, want zonder die twee kan ik er niet werken en niet slapen.',
+    'Sinds 3 december slaap ik in Orxeta. Geen wateraansluiting en geen stroom die het houdt: flessen op het aanrecht, koud douchen, en licht uit een aggregaat. Mijn buurman gaat het zonnesysteem fixen en er komen twee zonneboilers van 80 en 100 liter. Poco a poco.',
   logboek: [
     ['Sinds', '21 september in Spanje'],
     ['Van mij', 'Bijna 10.000 m² in Orxeta, sinds 27 november'],
-    ['Bezig', 'Spullen overbrengen, Starlink en een nieuwe accubank'],
-    ['Daarna', 'Begin december slaap ik er voor het eerst']
+    ['Hier sinds', '3 december, de eerste nacht'],
+    ['Eerst', 'Het zonnesysteem, daarna de twee zonneboilers']
   ]
 };
 
@@ -142,12 +142,17 @@ export const route = [
   { wanneer: 'Monster', titel: 'Inpakken', tekst: 'Kasten gesloopt, drie ritten naar de stort, de rest weggegeven.', status: 'gehad' },
   { wanneer: 'Hoeven', titel: 'Tussenstop', tekst: 'Huis overgedragen, bus vol. Hier wachtte ik zondag af.', status: 'gehad' },
   { wanneer: '20 september', titel: 'Prio 1', tekst: 'In één rechte lijn naar Spanje, over de snelweg. De mooie route is er niet van gekomen.', status: 'gehad' },
-  { wanneer: '21 september', titel: 'Alfaz del Pi', tekst: 'Aangekomen bij Pat en Sori. Tijdelijk onderdak, en van hieruit gezocht.', status: 'nu' },
-  // Geen datum in deze regel. Wanneer iets gebeurt staat in het NU-blok,
-  // het enige blok dat ontworpen is om te verlopen. De tijdlijn zegt wat
-  // er gaat gebeuren, niet precies wanneer. Deze zin is al twee keer
-  // achtergelopen (eerst 'voor de kerst'); zet er dus geen nieuwe datum in.
-  { wanneer: '27 november', titel: 'De finca', tekst: 'Akte getekend. Bijna 10.000 m² in Orxeta, een rood huisje en een ruïne. De volgende stap is er gaan wonen.', status: 'komt' }
+  { wanneer: '21 september', titel: 'Alfaz del Pi', tekst: 'Aangekomen bij Pat en Sori. Tijdelijk onderdak, en van hieruit gezocht.', status: 'gehad' },
+  // Eén halte voor dit huis, en de datum is die van de verhuizing, niet
+  // die van de akte. Elke halte hier is een plek waar hij is aangekomen;
+  // Alfaz del Pi draagt ook de dag dat hij er aankwam en niet elke
+  // mijlpaal daarna. De akte staat in de regel zelf en heeft hoofdstuk 11.
+  //
+  // Wat nog moet gebeuren hoort niet hier maar in het NU-blok, het enige
+  // blok dat ontworpen is om te verlopen. Deze zin liep al twee keer
+  // achter toen hij een belofte bevatte ('voor de kerst', daarna 'de
+  // volgende stap'); hou hem bij wat er gebeurd is.
+  { wanneer: '3 december', titel: 'De finca', tekst: 'Op 27 november getekend, op 3 december de eerste nacht. Bijna 10.000 m² in Orxeta, een rood huisje en een ruïne.', status: 'nu' }
 ];
 
 // De drie stappen. Het gouden puntje hangt aan nu: true, dus die vlag

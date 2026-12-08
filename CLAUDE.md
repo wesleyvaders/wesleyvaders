@@ -528,6 +528,18 @@ Negen blokken en straal 11,4 golden voor een vak van 206 px breed, op de
 omslag van hoofdstuk 11. Bij een ander formaat volgen ze uit de formule
 hierboven.
 
+**Wordt een foto afgekeurd of bewerkt om iets wat erop staat, zoek
+datzelfde ding dan op alle andere foto's uit die set voordat je verder
+gaat.** Een kenteken, een kassabon, een etiket met een serienummer of een
+lijstje met een gezicht staat zelden maar op één foto. Dat ene ding is een
+eigenschap van de plek, niet van de foto.
+
+Dat is drie keer misgegaan voordat het hier stond: de kassabon op de
+Carrefour-foto, het etiket op de Starlink-doos, en op 8 december de
+lijstjes op de kast. Die laatste waren de reden dat `prive spullen` eruit
+ging, en stonden daarna gewoon op `rotzooi` uit dezelfde set, waar ze pas
+bij de tweede ronde opvielen.
+
 Dat die breedte nu op 1300 en 1600 ligt is een ontwerpkeuze, geen slot:
 het bestand in `public/fotos/` staat rechtstreeks op `/fotos/<naam>.webp`
 en is te downloaden, niet alleen te bekijken. Wil je weten wat er echt
