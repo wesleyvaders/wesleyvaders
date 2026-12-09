@@ -92,13 +92,20 @@ function bestanden(map, voorvoegsel = '') {
 
   const c = new ftp.Client(30000);
   c.ftp.verbose = false;
-  try {
-    // expliciete FTPS op 21, net als protocol: ftps in de action
+  // expliciete FTPS op 21, net als protocol: ftps in de action.
+  // Als functie, omdat de upload hieronder opnieuw moet kunnen
+  // verbinden als de controleverbinding onderweg wegvalt. basic-ftp
+  // heropent een dichte client met access(), zie de uitleg bij de
+  // closed-getter in FtpContext.js.
+  const verbinden = async () => {
     await c.access({
       host: g.FTP_HOST, user: g.FTP_USER, password: g.FTP_PASSWORD,
       port: 21, secure: true,
       secureOptions: { rejectUnauthorized: process.env.STRIKT === '1' }
     });
+  };
+  try {
+    await verbinden();
     console.log('verbonden, TLS actief');
 
     const hier = await c.pwd();
@@ -131,17 +138,39 @@ function bestanden(map, voorvoegsel = '') {
 
     const alles = bestanden(LOKAAL);
     console.log(`\n${alles.length} bestanden uploaden uit dist/. Niets verwijderen.`);
-    let n = 0, mislukt = [];
+    let n = 0, mislukt = [], herverbonden = 0;
     for (const rel of alles) {
-      try {
-        const map = path.dirname(rel);
-        if (map !== '.') await c.ensureDir('/' + map);
-        else await c.cd('/');
-        await c.uploadFrom(path.join(LOKAAL, rel), '/' + rel);
-        if (++n % 50 === 0) console.log(`  ${n}/${alles.length}`);
-      } catch (e) { mislukt.push(`${rel}: ${e.message}`); }
+      // Drie pogingen per bestand, en opnieuw verbinden als de
+      // verbinding dicht is. Zonder dat sleept een enkele weggevallen
+      // controleverbinding alles mee wat erna komt: op 8 december
+      // strandde de deploy zo bij bestand 483 van 676 en bleven juist
+      // index.html en versie.txt achter, de twee die de site bijwerken.
+      // Opnieuw verbinden mag hier zonder de map opnieuw te bewijzen:
+      // het account is gechroot, dus een nieuwe login komt uit in
+      // dezelfde wortel, en die is hierboven al bewezen met versie.txt.
+      // De pwd-controle blijft staan voor het geval dat ooit verandert.
+      let laatste = null;
+      for (let poging = 1; poging <= 3; poging++) {
+        try {
+          if (c.closed) {
+            await verbinden();
+            const waar = await c.pwd();
+            if (waar !== '/') throw new Error(`na opnieuw verbinden in ${waar} en niet in de wortel`);
+            herverbonden++;
+          }
+          const map = path.dirname(rel);
+          if (map !== '.') await c.ensureDir('/' + map);
+          else await c.cd('/');
+          await c.uploadFrom(path.join(LOKAAL, rel), '/' + rel);
+          laatste = null;
+          break;
+        } catch (e) { laatste = e; }
+      }
+      if (laatste) mislukt.push(`${rel}: ${laatste.message}`);
+      else if (++n % 50 === 0) console.log(`  ${n}/${alles.length}`);
     }
     console.log(`\nklaar: ${n} van ${alles.length} geüpload`);
+    if (herverbonden) console.log(`onderweg ${herverbonden} keer opnieuw verbonden.`);
     if (mislukt.length) { console.log('mislukt:'); mislukt.forEach(r => console.log('  ' + r)); process.exitCode = 1; }
   } catch (e) {
     console.error('\nFOUT:', e.message);
